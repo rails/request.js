@@ -245,6 +245,18 @@ describe('header handling', () => {
     expect(request.fetchOptions.priority).toBe("auto")
   })
 
+  test('sets cache', () => {
+    let request
+    request = new FetchRequest("get", "localhost")
+    expect(request.fetchOptions.cache).toBe(undefined)
+
+    request = new FetchRequest("get", "localhost", { cache: "no-store" })
+    expect(request.fetchOptions.cache).toBe("no-store")
+
+    request = new FetchRequest("get", "localhost", { cache: "reload" })
+    expect(request.fetchOptions.cache).toBe("reload")
+  })
+
   describe('csrf token inclusion', () => {
     // window.location.hostname is "localhost" in the test suite
     test('csrf token is not included in headers if url hostname is not the same as window.location (http)', () => {

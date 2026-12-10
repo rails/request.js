@@ -66,7 +66,8 @@ export class FetchRequest {
       credentials: this.credentials,
       redirect: this.redirect,
       keepalive: this.keepalive,
-      priority: this.priority
+      priority: this.priority,
+      cache: this.cache
     }
   }
 
@@ -158,6 +159,10 @@ export class FetchRequest {
 
   get priority () {
     return this.options.priority
+  }
+
+  get cache () {
+    return this.options.cache
   }
 
   get credentials () {
