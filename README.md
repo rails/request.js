@@ -127,6 +127,10 @@ Specifies the `keepalive` option. Default is `false`.
 
 Specifies the [fetch priority](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) of the request relative to other requests of the same type. Must be one of `"high"`, `"low"`, or `"auto"` (default browser behavior when not specified).
 
+##### cache
+
+Specifies the [cache mode](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache) of the request, for example `"no-store"` or `"reload"`. Default is the browser's behavior (`"default"`).
+
 #### Turbo Streams
 
 Request.JS will automatically process Turbo Stream responses. Ensure that your Javascript sets the `window.Turbo` global variable:
